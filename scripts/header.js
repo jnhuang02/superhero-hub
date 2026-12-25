@@ -24,7 +24,7 @@ if (existingContainer) {
     const headerButton = document.createElement('button')
     headerButton.textContent = 'Home'
     headerButton.type = 'button'
-    headerButton.addEventListener('click', () => { window.location = '/' })
+    headerButton.addEventListener('click', () => { window.location = './' })
     headerRight.appendChild(headerButton)
   }
 } else {
@@ -33,7 +33,7 @@ if (existingContainer) {
   headerContainer.className = 'header-container'
 
   const headerLogo = document.createElement('img')
-  headerLogo.src = '/logo.png'
+  headerLogo.src = 'logo.png'
   headerLogo.style.width = '50px'
   headerLogo.style.height = '50px'
 
@@ -58,7 +58,7 @@ if (existingContainer) {
   const headerButton = document.createElement('button')
   headerButton.textContent = 'Home'
   headerButton.type = 'button'
-  headerButton.addEventListener('click', () => { window.location = '/' })
+  headerButton.addEventListener('click', () => { window.location = './' })
 
   headerRight.appendChild(headerButton)
   headerContainer.appendChild(headerLeft)

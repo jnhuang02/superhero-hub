@@ -1,18 +1,12 @@
-const loadGifts = async () => {
-    try {
-        // use BASE_URL so this works on GitHub Pages (/superhero-hub/) and in dev (/)
-        const url = `${import.meta.env.BASE_URL}data/gifts.js`
-        const mod = await import(url)
-        return mod.default || mod.gifts || mod.data || []
-    } catch (err) {
-        console.error('Error loading gifts module:', err)
-        return []
-    }
-}
+// Data is static and lives in this repo (data/gifts.js), so the page needs no
+// backend server. A relative import works on GitHub Pages, in Vite and in any static server.
+import giftData from '../data/gifts.js'
+
+const loadGifts = async () => giftData
 
 const renderGifts = async () => {
     try {
-        // use local data loader (no backend fetch)
+        // data comes from the local module above (no backend fetch)
         const data = await loadGifts()
         const mainContent = document.getElementById('main-content')
         mainContent.innerHTML = ''
@@ -49,7 +43,7 @@ const renderGifts = async () => {
                 infoButton.style.cursor = 'pointer'
                 infoButton.addEventListener('click', () => {
                     // run locally: static detail page with query param
-                    window.location.href = `/gift.html?id=${gift.id}`
+                    window.location.href = `gift.html?id=${gift.id}`
                 })
                 bottomContainer.appendChild(infoButton)
                 card.appendChild(topContainer)
@@ -100,7 +94,7 @@ const renderGifts = async () => {
             testButton.style.cursor = 'pointer'
             testButton.addEventListener('click', () => {
                 // local 404 test: id that doesn't exist in data
-                window.location.href = '/gift.html?id=999999'
+                window.location.href = 'gift.html?id=999999'
             })
             
             testBottomContainer.appendChild(testButton)

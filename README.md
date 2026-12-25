@@ -4,6 +4,16 @@ Submitted by: **Justin Huang**
 
 About this web app: **Superhero card visulization**
 
+> **Disclaimer: this project is hosted locally.** The superhero data is a static
+> file in this repo ([`data/gifts.js`](data/gifts.js)) and the pages load it
+> directly, with no backend server. The original version served the data from a
+> PostgreSQL database on Render; the site no longer depends on it, to keep
+> hosting costs at zero. The live demo is a static GitHub Pages site:
+> https://jnhuang02.github.io/superhero-hub/
+>
+> To run it yourself: `npm install && npm run dev`, or serve the folder with any
+> static file server.
+
 Time spent: **7** hours
 
 ## Required Features
